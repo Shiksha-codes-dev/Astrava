@@ -1,5 +1,4 @@
 
-
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime, timezone
@@ -9,8 +8,7 @@ import math
 
 app = FastAPI(
     title="ASTRAVA",
-    description="Vedic Astrology Backend",
-    version="1.2.0"
+    description="Vedic Astrology Backend"
 )
 
 app.add_middleware(
@@ -25,10 +23,8 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-# Swiss Ephemeris shared-state protection
 swe_lock = threading.Lock()
 
-# Standard Lahiri ayanamsa
 SIDEREAL_MODE = swe.SIDM_LAHIRI
 
 SIGNS = [
@@ -37,22 +33,28 @@ SIGNS = [
     "Sagittarius", "Capricorn", "Aquarius", "Pisces"
 ]
 
+PLANETS = {
+    "Sun": swe.SUN,
+    "Moon": swe.MOON,
+    "Mercury": swe.MERCURY,
+    "Venus": swe.VENUS,
+    "Mars": swe.MARS,
+    "Jupiter": swe.JUPITER,
+    "Saturn": swe.SATURN
+}
+
 
 def parse_utc_datetime(value):
-    try:
-        birth_time = datetime.fromisoformat(
-            value.replace("Z", "+00:00")
+    birth_time = datetime.fromisoformat(
+        value.replace("Z", "+00:00")
+    )
+
+    if birth_time.tzinfo is None:
+        raise ValueError(
+            "Timezone is required. Provide UTC time."
         )
 
-        if birth_time.tzinfo is None:
-            raise ValueError(
-                "Timezone is required. Provide UTC time."
-            )
-
-        return birth_time.astimezone(timezone.utc)
-
-    except ValueError as error:
-        raise ValueError(str(error))
+    return birth_time.astimezone(timezone.utc)
 
 
 def get_julian_day(dt):
@@ -72,28 +74,126 @@ def get_julian_day(dt):
     )
 
 
-def format_position(longitude, latitude):
-    longitude = longitude % 360
+def format_position(longitude, latitude=0):
+    longitude %= 360
 
     sign_index = int(longitude // 30)
-    degree_in_sign = longitude % 30
+    degree = longitude % 30
 
     return {
         "longitude_degrees": round(longitude, 8),
         "latitude_degrees": round(latitude, 8),
         "sign": SIGNS[sign_index],
-        "degree_in_sign": round(degree_in_sign, 8)
+        "degree_in_sign": round(degree, 8)
     }
 
 
 def calculate_planet(jd, planet, flags):
     values, returned_flags = swe.calc_ut(
-        jd,
-        planet,
-        flags
+        jd, planet, flags
     )
-
     return values
+
+
+def calculate_kundali(jd, latitude, longitude):
+    with swe_lock:
+        swe.set_sid_mode(SIDEREAL_MODE, 0, 0)
+
+        flags = (
+            swe.FLG_MOSEPH
+            | swe.FLG_SIDEREAL
+            | swe.FLG_SPEED
+        )
+
+        ayanamsa = swe.get_ayanamsa_ut(jd)
+
+        # Calculate sidereal Ascendant and Whole Sign houses
+        cusps, ascmc = swe.houses_ex(
+            jd,
+            latitude,
+            longitude,
+            b'W',
+            swe.FLG_SIDEREAL
+        )
+
+        ascendant_longitude = ascmc[0] % 360
+        ascendant_sign_index = int(
+            ascendant_longitude // 30
+        )
+
+        ascendant = format_position(
+            ascendant_longitude
+        )
+
+        # Calculate planets
+        positions = {}
+
+        for name, planet_id in PLANETS.items():
+            values = calculate_planet(
+                jd, planet_id, flags
+            )
+
+            positions[name] = format_position(
+                values[0], values[1]
+            )
+
+        # True Rahu and Ketu
+        true_node = calculate_planet(
+            jd, swe.TRUE_NODE, flags
+        )
+
+        rahu_longitude = true_node[0] % 360
+        ketu_longitude = (rahu_longitude + 180) % 360
+
+        positions["Rahu"] = format_position(
+            rahu_longitude, true_node[1]
+        )
+
+        positions["Ketu"] = format_position(
+            ketu_longitude, -true_node[1]
+        )
+
+        # Assign planetary houses
+        for name, position in positions.items():
+            planet_sign_index = int(
+                position["longitude_degrees"] // 30
+            )
+
+            house_number = (
+                (planet_sign_index - ascendant_sign_index)
+                % 12
+            ) + 1
+
+            position["house"] = house_number
+
+        # Create 12 Whole Sign houses
+        houses = []
+
+        for i in range(12):
+            sign_index = (
+                ascendant_sign_index + i
+            ) % 12
+
+            house_number = i + 1
+
+            houses.append({
+                "house": house_number,
+                "sign": SIGNS[sign_index],
+                "start_degree": 0,
+                "end_degree": 30,
+                "planets": [
+                    name
+                    for name, position in positions.items()
+                    if position["house"] == house_number
+                ]
+            })
+
+        return {
+            "ayanamsa_degrees": round(ayanamsa, 8),
+            "ascendant": ascendant,
+            "houses": houses,
+            "planetary_positions": positions
+        }
 
 
 @app.get("/")
@@ -108,8 +208,7 @@ def home():
 def health():
     return {
         "status": "healthy",
-        "backend": "ASTRAVA API",
-        "version": "1.2.0"
+        "backend": "ASTRAVA API"
     }
 
 
@@ -118,10 +217,60 @@ def api_status():
     return {
         "message": "ASTRAVA API is working",
         "ephemeris_engine": "Swiss Ephemeris",
+        "ephemeris": "Moshier",
         "ayanamsa": "Standard Lahiri",
-        "kundali_engine": "Planetary calculation testing",
+        "kundali_engine": "Lagna and Whole Sign houses enabled",
         "medical_astrology": "Coming soon"
     }
+
+
+@app.get("/api/kundali")
+def kundali(
+    datetime_utc: str,
+    latitude: float,
+    longitude: float
+):
+    try:
+        if not -90 <= latitude <= 90:
+            raise ValueError("Invalid latitude.")
+
+        if not -180 <= longitude <= 180:
+            raise ValueError("Invalid longitude.")
+
+        birth_time = parse_utc_datetime(datetime_utc)
+        jd = get_julian_day(birth_time)
+
+        results = calculate_kundali(
+            jd, latitude, longitude
+        )
+
+        return {
+            "status": "success",
+            "engine": "Swiss Ephemeris",
+            "ephemeris": "Moshier",
+            "zodiac": "Sidereal",
+            "ayanamsa": "Standard Lahiri",
+            "datetime_utc": birth_time.isoformat(),
+            "julian_day": round(jd, 8),
+            "birth_location": {
+                "latitude": latitude,
+                "longitude": longitude
+            },
+            "house_system": "Whole Sign",
+            **results
+        }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Calculation failed: {str(error)}"
+        )
 
 
 @app.get("/api/sidereal-test")
@@ -141,19 +290,9 @@ def sidereal_test(datetime_utc: str):
                 | swe.FLG_SPEED
             )
 
-            planets = {
-                "Sun": swe.SUN,
-                "Moon": swe.MOON,
-                "Mercury": swe.MERCURY,
-                "Venus": swe.VENUS,
-                "Mars": swe.MARS,
-                "Jupiter": swe.JUPITER,
-                "Saturn": swe.SATURN
-            }
-
             results = {}
 
-            for name, planet_id in planets.items():
+            for name, planet_id in PLANETS.items():
                 values = calculate_planet(
                     jd, planet_id, flags
                 )
@@ -162,29 +301,15 @@ def sidereal_test(datetime_utc: str):
                     values[0], values[1]
                 )
 
-            # Mean and True lunar nodes
-            mean_node = calculate_planet(
-                jd, swe.MEAN_NODE, flags
-            )
-
             true_node = calculate_planet(
                 jd, swe.TRUE_NODE, flags
             )
 
-            results["Rahu_Mean"] = format_position(
-                mean_node[0], mean_node[1]
-            )
-
-            results["Ketu_Mean"] = format_position(
-                mean_node[0] + 180,
-                -mean_node[1]
-            )
-
-            results["Rahu_True"] = format_position(
+            results["Rahu"] = format_position(
                 true_node[0], true_node[1]
             )
 
-            results["Ketu_True"] = format_position(
+            results["Ketu"] = format_position(
                 true_node[0] + 180,
                 -true_node[1]
             )
@@ -195,21 +320,10 @@ def sidereal_test(datetime_utc: str):
             "ephemeris": "Moshier",
             "zodiac": "Sidereal",
             "ayanamsa": "Standard Lahiri",
-            "ayanamsa_degrees": round(
-                ayanamsa, 8
-            ),
+            "ayanamsa_degrees": round(ayanamsa, 8),
             "datetime_utc": birth_time.isoformat(),
             "julian_day": round(jd, 8),
-            "planetary_positions": results,
-            "node_note": (
-                "Both mean and true lunar nodes are returned. "
-                "Final chart convention is not selected yet."
-            ),
-            "calculation_note": (
-                "Planetary positions only. Ascendant, "
-                "houses and divisional charts are not "
-                "implemented yet."
-            )
+            "planetary_positions": results
         }
 
     except ValueError as error:
