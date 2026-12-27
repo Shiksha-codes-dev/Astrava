@@ -4,320 +4,623 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080817">
-<title>ASTRAVA — Cosmic Intelligence</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090b19">
+<title>ASTRAVA — Discover Your Cosmic Imprint</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#080817;--panel:#111127;--panel2:#191936;
- --gold:#e9c77e;--purple:#a58aff;--muted:#a5a4bd;
- --white:#f7f3ff;--line:rgba(210,184,255,.16);
+ --bg:#090b19;
+ --panel:#11152a;
+ --panel2:#171b35;
+ --gold:#e8c77b;
+ --gold2:#f4dda4;
+ --purple:#8c72d9;
+ --text:#f5f1e8;
+ --muted:#999bb2;
+ --border:rgba(232,199,123,.17);
+ --danger:#ff8e9a;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh}
+body{
+ background:radial-gradient(ellipse at 50% -15%,#272047 0%,#101329 38%,#090b19 75%);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+ padding-bottom:90px;
+}
 button,input{font:inherit}
 button{cursor:pointer}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- background:
- radial-gradient(ellipse at 15% 10%,rgba(112,76,190,.17),transparent 38%),
- radial-gradient(ellipse at 90% 45%,rgba(186,132,77,.10),transparent 35%),
- radial-gradient(ellipse at 50% 100%,rgba(75,65,150,.12),transparent 40%);
-}
 header{
- height:76px;padding:0 5%;display:flex;align-items:center;
- justify-content:space-between;position:sticky;top:0;z-index:50;
- background:rgba(8,8,23,.92);backdrop-filter:blur(18px);
- border-bottom:1px solid var(--line)
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 6%;border-bottom:1px solid var(--border);
+ position:sticky;top:0;background:rgba(9,11,25,.92);
+ backdrop-filter:blur(15px);z-index:10;
 }
-.logo{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:5px;font-size:24px}
-.logo small{display:block;text-align:center;font:9px 'DM Sans';letter-spacing:4px;color:var(--muted);margin-top:3px}
-nav{display:flex;gap:25px}
-nav button,.mobile button{border:0;background:none;color:var(--muted);font-size:13px}
-nav button.active,nav button:hover,.mobile button.active{color:var(--gold)}
-.menu{display:none;background:none;border:0;color:var(--gold);font-size:25px}
-main{max-width:1160px;margin:auto;padding:35px 22px 110px}
-.page{display:none;animation:appear .35s ease}
+.logo{
+ font-family:'Playfair Display',serif;font-size:27px;
+ letter-spacing:4px;color:var(--gold);
+}
+.logo small{
+ display:block;font:9px 'DM Sans',sans-serif;
+ letter-spacing:4px;color:var(--muted);text-align:center;
+ margin-top:2px;
+}
+.header-icon{
+ border:1px solid var(--border);background:var(--panel);
+ color:var(--gold);border-radius:50%;width:40px;height:40px;
+}
+main{width:min(900px,92%);margin:0 auto;padding:28px 0}
+.page{display:none;animation:fade .3s ease}
 .page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.hero{text-align:center;padding:72px 12px 60px;position:relative}
-.orbit{
- width:180px;height:180px;border:1px solid rgba(233,199,126,.2);
- border-radius:50%;margin:0 auto 28px;display:grid;place-items:center;
- box-shadow:0 0 65px rgba(155,120,255,.12),inset 0 0 45px rgba(155,120,255,.08);
- position:relative
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{text-align:center;padding:35px 10px 28px}
+.eyebrow{
+ color:var(--gold);font-size:10px;letter-spacing:3px;
+ text-transform:uppercase;margin-bottom:15px;
 }
-.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(165,138,255,.24);border-radius:50%;inset:13px}
-.orbit:after{inset:30px;border-color:rgba(233,199,126,.22)}
-.sun-symbol{font-size:66px;color:var(--gold);text-shadow:0 0 30px rgba(233,199,126,.5)}
-.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;font-weight:700}
-h1,h2,h3{font-family:'Cinzel',serif;font-weight:500}
-.hero h1{font-size:clamp(35px,7vw,66px);line-height:1.2;margin:17px 0}
-.gradient{background:linear-gradient(100deg,#f2d99d,#b59aff,#e6c27a);background-clip:text;color:transparent}
-.hero p{max-width:590px;margin:auto;color:var(--muted);font-size:14px;line-height:1.9}
-.primary{
- padding:14px 24px;border:1px solid rgba(255,255,255,.18);border-radius:9px;
- background:linear-gradient(110deg,#e9c77e,#c49a59);color:#171126;
- font-weight:700;box-shadow:0 7px 25px rgba(201,157,88,.15);margin-top:25px
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+.hero h1{font-size:clamp(34px,7vw,55px);line-height:1.15}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:var(--muted);max-width:520px;margin:16px auto 0;
+ line-height:1.8;font-size:14px;
 }
-.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.secondary{padding:12px 19px;border:1px solid var(--line);border-radius:9px;background:#17152e;color:var(--gold);font-weight:600}
-.section-head{text-align:center;margin:35px 0 28px}
-.section-head h2{font-size:clamp(24px,4vw,34px);margin:10px 0}
-.section-head p{color:var(--muted);font-size:13px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.section-title{font-size:25px;margin-bottom:8px}
+.section-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:22px}
 .card{
- background:linear-gradient(145deg,rgba(30,27,59,.96),rgba(15,16,39,.98));
- border:1px solid var(--line);border-radius:16px;padding:23px;
- position:relative;overflow:hidden;transition:.25s
+ background:linear-gradient(145deg,rgba(26,29,57,.96),rgba(15,18,37,.96));
+ border:1px solid var(--border);border-radius:19px;
+ padding:22px;margin-bottom:17px;
+ box-shadow:0 12px 35px rgba(0,0,0,.13);
 }
-.card:before{content:"";position:absolute;width:130px;height:130px;right:-75px;top:-75px;border-radius:50%;background:rgba(165,138,255,.10);filter:blur(12px)}
-.card:hover{transform:translateY(-4px);border-color:rgba(233,199,126,.48)}
-.icon{font-size:29px;color:var(--gold);margin-bottom:15px}
-.card h3{font-size:17px;margin-bottom:9px}
-.card p{font-size:12px;line-height:1.8;color:var(--muted)}
-.card button{margin-top:17px;border:0;background:none;color:var(--gold);font-size:12px;font-weight:700}
-.tag{display:inline-block;padding:6px 10px;border:1px solid var(--line);border-radius:30px;color:var(--gold);font-size:9px;letter-spacing:1.4px;margin-bottom:13px}
-.panel{max-width:850px;margin:25px auto;padding:27px;border-radius:17px;border:1px solid var(--line);background:linear-gradient(145deg,#171630,#101126)}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-.field{display:flex;flex-direction:column;gap:8px}
-.field.full{grid-column:1/-1}
-.field label{font-size:11px;color:var(--muted)}
-.field input{background:#090a1b;border:1px solid #343252;color:white;padding:14px;border-radius:9px;outline:none}
-.field input:focus{border-color:var(--gold)}
-.fullbtn{width:100%;margin-top:23px}
-.result{display:none;margin-top:24px;padding:22px;background:#0b0c20;border:1px solid var(--line);border-radius:13px}
-.result.show{display:block}
-.result h3{color:var(--gold);margin-bottom:10px}
-.result p{font-size:12px;line-height:1.8;color:var(--muted)}
-.medical-banner{
- margin-top:22px;padding:23px;border-radius:14px;
- border:1px solid rgba(165,138,255,.4);
- background:linear-gradient(115deg,rgba(120,85,190,.2),rgba(221,176,103,.08))
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.gold-line{
+ height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ margin:17px 0;
 }
-.medical-banner h3{font-size:19px;color:#c7b5ff}
-.medical-banner p{margin-top:9px}
-.medical-banner button{margin-top:16px;background:#a58aff;color:#110d26;border:0;padding:12px 17px;border-radius:8px;font-weight:700}
-.medical-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
-.medical-item{background:#0c0d20;border:1px solid var(--line);border-radius:12px;padding:17px}
-.medical-item h3{font-size:15px;color:var(--gold);margin-bottom:8px}
-.medical-item p{font-size:12px;line-height:1.8;color:var(--muted)}
-.dosha{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
-.dosha .card{text-align:center;padding:18px}
-.dosha .icon{font-size:24px}
-.notice{font-size:11px;line-height:1.8;color:var(--muted);margin-top:20px;padding:14px;border-left:2px solid var(--purple);background:rgba(165,138,255,.06)}
-.status{font-size:9px;letter-spacing:1.5px;color:var(--gold);border:1px solid var(--line);padding:6px 10px;border-radius:30px;display:inline-block;margin-top:13px}
-footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);font-size:10px;letter-spacing:2px;color:var(--muted)}
-.mobile{display:none;position:fixed;bottom:0;left:0;width:100%;z-index:60;background:rgba(13,13,32,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom))}
-.mobile button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px}
-.mobile button span{font-size:19px}
-@media(max-width:760px){
- header{height:68px;padding:0 18px}
- nav{display:none;position:absolute;top:67px;left:0;width:100%;background:#111127;padding:20px;flex-direction:column;gap:20px}
- nav.open{display:flex}.menu{display:block}
- .mobile{display:flex}.grid{grid-template-columns:1fr}
- .hero{padding:45px 5px}.orbit{width:145px;height:145px}
- .formgrid,.medical-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .dosha{grid-template-columns:1fr}
- main{padding:25px 15px 105px}.panel{padding:19px}
+.primary-btn{
+ width:100%;border:0;border-radius:12px;padding:15px;
+ color:#171323;font-weight:700;
+ background:linear-gradient(110deg,#d7b66e,#f5dfa7);
+ box-shadow:0 5px 20px rgba(232,199,123,.12);
+}
+.primary-btn:disabled{opacity:.55;cursor:wait}
+.secondary-btn{
+ background:var(--panel2);border:1px solid var(--border);
+ color:var(--gold);padding:12px 15px;border-radius:10px;
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.feature{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:19px;min-height:130px;
+}
+.feature .symbol{font-size:25px;margin-bottom:12px}
+.feature h3{font-size:17px;margin-bottom:7px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.6}
+.feature .soon{font-size:9px;letter-spacing:1px;color:var(--gold);margin-top:12px}
+label{display:block;font-size:12px;color:var(--gold2);margin:15px 0 7px}
+input{
+ width:100%;background:#0b0e20;color:var(--text);
+ border:1px solid #343650;border-radius:10px;
+ padding:13px;outline:none;
+}
+input:focus{border-color:var(--gold)}
+.suggestions{
+ display:none;background:#0b0e20;border:1px solid var(--border);
+ border-radius:10px;margin-top:6px;overflow:hidden;
+}
+.suggestion{
+ padding:12px;border-bottom:1px solid #292d45;
+ font-size:13px;cursor:pointer;
+}
+.suggestion:last-child{border:0}
+.suggestion:hover{background:#202440}
+.hint{font-size:11px;color:var(--muted);margin-top:7px}
+.status{font-size:12px;margin-top:12px;line-height:1.6}
+.error{color:var(--danger)}
+.success{color:#a8d9b5}
+.result-head{text-align:center;padding:15px 0}
+.result-head .sign{font-size:34px;color:var(--gold);font-family:'Playfair Display',serif}
+.result-head p{color:var(--muted);font-size:12px;margin-top:7px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.stat{
+ background:#0b0e20;border:1px solid var(--border);
+ padding:15px;border-radius:12px;
+}
+.stat span{display:block;font-size:10px;color:var(--muted);margin-bottom:7px}
+.stat strong{font-size:15px;color:var(--gold2)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:420px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #292d45}
+th{color:var(--gold);font-weight:600}
+td{color:#e8e5f0}
+.house-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.house{
+ border:1px solid var(--border);border-radius:10px;
+ background:#0b0e20;padding:12px 7px;text-align:center;
+ min-height:90px;
+}
+.house b{font-size:12px;color:var(--gold)}
+.house span{display:block;color:var(--muted);font-size:10px;margin-top:7px;line-height:1.5}
+.notice{
+ background:rgba(140,114,217,.09);border:1px solid rgba(140,114,217,.25);
+ border-radius:12px;padding:14px;color:#c9c1e9;font-size:12px;line-height:1.7;
+}
+.empty{text-align:center;padding:35px 10px;color:var(--muted);font-size:13px}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:rgba(10,12,27,.97);backdrop-filter:blur(15px);
+ border-top:1px solid var(--border);display:flex;
+ justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+ z-index:20;
+}
+.nav-btn{
+ color:var(--muted);background:none;border:0;
+ font-size:10px;display:flex;flex-direction:column;
+ align-items:center;gap:5px;min-width:55px;
+}
+.nav-btn span{font-size:19px}
+.nav-btn.active{color:var(--gold)}
+footer{text-align:center;color:#777990;font-size:10px;padding:25px 10px}
+@media(max-width:520px){
+ header{padding:15px 5%}
+ main{width:91%;padding-top:17px}
+ .card{padding:17px}
+ .grid{gap:10px}
+ .feature{padding:14px;min-height:125px}
+ .house-grid{gap:6px}
+ .house{padding:10px 4px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
- <div class="logo">ASTRAVA<small>COSMIC INTELLIGENCE</small></div>
- <nav id="nav">
-  <button class="active" data-page="home">Home</button>
-  <button data-page="kundali">Kundali</button>
-  <button data-page="medical">Medical Astrology</button>
-  <button data-page="explore">Explore</button>
-  <button data-page="ai">AI Astrologer</button>
-  <button data-page="profile">Profile</button>
- </nav>
- <button class="menu" onclick="toggleMenu()">☰</button>
+ <div class="logo">ASTRAVA<small>THE LANGUAGE OF THE COSMOS</small></div>
+ <button class="header-icon" onclick="showPage('profile')" aria-label="Profile">✧</button>
 </header>
 
 <main>
+
+<!-- HOME -->
 <section class="page active" id="home">
  <div class="hero">
-  <div class="orbit"><div class="sun-symbol">✧</div></div>
-  <div class="eyebrow">THE ART OF VEDIC ASTROLOGY</div>
-  <h1>Discover Your<br><span class="gradient">Cosmic Blueprint</span></h1>
-  <p>Explore the language of the planets, understand your birth chart and discover the traditional wisdom of Vedic astrology.</p>
-  <button class="primary" onclick="go('kundali')">Begin Your Journey &nbsp; →</button>
+  <div class="eyebrow">ANCIENT WISDOM · PERSONAL DISCOVERY</div>
+  <h1>Discover Your <span>Cosmic</span> Imprint</h1>
+  <p>Explore your Vedic birth chart and discover the traditional astrological patterns associated with your birth.</p>
  </div>
 
- <div class="section-head">
-  <div class="eyebrow">YOUR PERSONAL ASTROLOGY SPACE</div>
-  <h2>Explore ASTRAVA</h2>
-  <p>Ancient principles, presented through a modern experience.</p>
+ <div class="card">
+  <div class="eyebrow">YOUR JOURNEY BEGINS HERE</div>
+  <h3>Cosmic Imprint</h3>
+  <p>Generate your Vedic birth chart using your birth date, time and birthplace.</p>
+  <div class="gold-line"></div>
+  <button class="primary-btn" onclick="showPage('kundali')">Generate Your Kundali →</button>
  </div>
+
+ <div class="card">
+  <div class="eyebrow">A DIFFERENT PERSPECTIVE</div>
+  <h3>Medical & Ayurvedic Astrology</h3>
+  <p>Explore traditional astrological concepts related to the body, planetary symbolism and Ayurvedic principles.</p>
+  <div style="height:15px"></div>
+  <button class="secondary-btn" style="width:100%" onclick="openMedical()">Explore Medical Astrology →</button>
+ </div>
+
+ <div class="eyebrow" style="margin:28px 0 13px">EXPLORE ASTRAVA</div>
  <div class="grid">
-  <div class="card"><div class="icon">☼</div><h3>Kundali Generator</h3><p>Explore your ascendant, planetary placements, houses and divisional charts.</p><button onclick="go('kundali')">Generate Kundali →</button></div>
-  <div class="card"><div class="icon">☘</div><h3>Medical & Ayurvedic Astrology</h3><p>Explore traditional planetary associations, body correspondences and Ayurvedic concepts.</p><button onclick="go('medical')">Explore Module →</button></div>
-  <div class="card"><div class="icon">✦</div><h3>AI Astrologer</h3><p>A personal assistant for guided chart exploration and astrology questions.</p><span class="status">COMING SOON</span></div>
- </div>
- <div class="section-head">
-  <div class="eyebrow">THE ASTRAVA EXPERIENCE</div><h2>More to Discover</h2>
- </div>
- <div class="grid">
-  <div class="card"><div class="icon">◈</div><h3>Planetary Transits</h3><p>Explore planetary movements and their traditional astrological significance.</p><span class="status">COMING SOON</span></div>
-  <div class="card"><div class="icon">☾</div><h3>Dasha System</h3><p>Explore planetary periods and their place in Vedic astrology.</p><span class="status">COMING SOON</span></div>
-  <div class="card"><div class="icon">✧</div><h3>Compatibility</h3><p>A dedicated space for traditional chart compatibility.</p><span class="status">COMING SOON</span></div>
+  <div class="feature"><div class="symbol">☽</div><h3>Birth Chart</h3><p>Your planetary placements and houses.</p></div>
+  <div class="feature"><div class="symbol">✧</div><h3>AI Astrologer</h3><p>Personal astrology assistant.</p><div class="soon">COMING SOON</div></div>
+  <div class="feature"><div class="symbol">☼</div><h3>Planetary Insights</h3><p>Explore planetary symbolism.</p><div class="soon">COMING SOON</div></div>
+  <div class="feature"><div class="symbol">♧</div><h3>Daily Guidance</h3><p>Personal daily insights.</p><div class="soon">COMING SOON</div></div>
  </div>
 </section>
 
+<!-- KUNDALI -->
 <section class="page" id="kundali">
- <div class="section-head">
-  <div class="eyebrow">YOUR BIRTH DETAILS</div>
-  <h2>Create Your <span class="gradient">Kundali</span></h2>
-  <p>Enter your birth information to begin your personal chart journey.</p>
+ <div class="eyebrow">YOUR PERSONAL BIRTH CHART</div>
+ <h2 class="section-title">Cosmic Imprint</h2>
+ <p class="section-sub">Enter your exact birth details to calculate your Vedic birth chart.</p>
+
+ <div class="card">
+  <h3>Birth Details</h3>
+  <label for="fullName">Full Name</label>
+  <input id="fullName" type="text" placeholder="Enter your name">
+
+  <label for="birthDate">Date of Birth</label>
+  <input id="birthDate" type="date">
+
+  <label for="birthTime">Time of Birth</label>
+  <input id="birthTime" type="time">
+
+  <label for="birthPlace">Place of Birth</label>
+  <input id="birthPlace" type="text" placeholder="Search city or birthplace" autocomplete="off">
+  <div id="suggestions" class="suggestions"></div>
+  <p class="hint">Select your birthplace from the suggestions to use its location and time zone.</p>
+  <div id="selectedPlace" class="hint"></div>
+
+  <div style="height:20px"></div>
+  <button class="primary-btn" id="generateBtn" onclick="generateKundali()">Generate Kundali</button>
+  <div id="formStatus" class="status"></div>
  </div>
- <div class="panel">
-  <form id="birthForm">
-   <div class="formgrid">
-    <div class="field full"><label>FULL NAME · OPTIONAL</label><input id="name" placeholder="Your name"></div>
-    <div class="field"><label>DATE OF BIRTH</label><input type="date" id="date" required></div>
-    <div class="field"><label>TIME OF BIRTH</label><input type="time" id="time" required></div>
-    <div class="field full"><label>PLACE OF BIRTH</label><input id="place" placeholder="City, State, Country" required></div>
-   </div>
-   <button class="primary fullbtn" type="submit">Prepare My Birth Chart →</button>
-  </form>
-  <div class="result" id="chartResult">
-   <h3>Birth Details Saved for This Session</h3>
-   <p id="chartDetails"></p>
-   <p style="margin-top:12px">The astronomical calculation service is not connected yet. Your planetary positions and divisional charts will appear after the calculation engine is integrated.</p>
-   <div class="medical-banner">
-    <h3>☘ Medical & Ayurvedic Astrology</h3>
-    <p>Continue to the dedicated module for traditional health-related astrological concepts connected to your birth chart.</p>
-    <button onclick="go('medical')">Check Your Medical & Ayurvedic Astrology →</button>
-   </div>
-  </div>
- </div>
+
+ <div id="chartResult"></div>
 </section>
 
+<!-- MEDICAL -->
 <section class="page" id="medical">
- <div class="section-head">
-  <div class="eyebrow">TRADITIONAL ASTROLOGY & AYURVEDA</div>
-  <h2>Medical <span class="gradient">& Ayurvedic</span> Astrology</h2>
-  <p>A structured exploration of the traditional concepts used in medical astrology.</p>
+ <div class="eyebrow">TRADITIONAL ASTROLOGICAL STUDY</div>
+ <h2 class="section-title">Medical & Ayurvedic Astrology</h2>
+ <p class="section-sub">Explore traditional associations between Vedic astrology, body symbolism and Ayurvedic concepts.</p>
+
+ <div class="card">
+  <h3>Your Cosmic Imprint</h3>
+  <p id="medicalChartStatus">Generate your Kundali first to connect this section with your birth chart.</p>
+  <div style="height:15px"></div>
+  <button class="secondary-btn" style="width:100%" onclick="showPage('kundali')">Go to Kundali Generator</button>
  </div>
- <div class="panel">
-  <span class="tag">PERSONAL CHART MODULE</span>
-  <h2 style="font-size:24px">Your Health Astrology Profile</h2>
-  <p style="font-size:12px;line-height:1.9;color:var(--muted);margin-top:12px">
-   This module is designed to interpret relevant chart factors together, rather than treating individual planetary placements as standalone conclusions.
-  </p>
-  <div class="medical-grid">
-   <div class="medical-item"><h3>☉ Core Chart Factors</h3><p>Ascendant, Ascendant lord, Sun and Moon as foundational factors in traditional chart analysis.</p></div>
-   <div class="medical-item"><h3>⌂ Health-Related Houses</h3><p>Traditional study of the 6th, 8th and 12th houses, their lords and planetary connections.</p></div>
-   <div class="medical-item"><h3>✧ Planetary Associations</h3><p>Classical planetary symbolism and its traditional relationship with bodily systems and qualities.</p></div>
-   <div class="medical-item"><h3>♈ Signs & Body Correspondences</h3><p>Traditional zodiac-sign correspondences and their place in the medical astrology framework.</p></div>
-   <div class="medical-item"><h3>☾ Nakshatra Study</h3><p>27 nakshatras, their traditional body correspondences and symbolic associations.</p></div>
-   <div class="medical-item"><h3>◈ Drekkana Analysis</h3><p>Exploration of the D3 divisional chart as a traditional component of the broader analysis.</p></div>
-  </div>
-  <div class="section-head" style="margin-top:35px">
-   <div class="eyebrow">AYURVEDIC FRAMEWORK</div>
-   <h2>Three Dosha Concepts</h2>
-   <p>Explore the traditional qualities and conceptual framework of Ayurveda.</p>
-  </div>
-  <div class="dosha">
-   <div class="card"><div class="icon">〰</div><h3>Vata</h3><p>Movement, mobility, lightness and the principle of motion.</p></div>
-   <div class="card"><div class="icon">☀</div><h3>Pitta</h3><p>Transformation, heat, metabolism and the principle of conversion.</p></div>
-   <div class="card"><div class="icon">❋</div><h3>Kapha</h3><p>Stability, structure, cohesion and the principle of support.</p></div>
-  </div>
-  <div class="result show" style="margin-top:22px">
-   <h3>Personalized Interpretation</h3>
-   <p>Your chart-specific interpretation will be generated once the birth-chart engine is connected. It will bring together the relevant houses, planetary factors, signs, nakshatras and divisional chart factors.</p>
-  </div>
-  <div class="notice">This section presents traditional astrology and Ayurveda concepts for educational exploration. It does not diagnose health conditions, predict illness or replace advice from a qualified healthcare professional.</div>
-  <button class="secondary" style="margin-top:20px" onclick="go('kundali')">← Return to Kundali</button>
+
+ <div class="card">
+  <h3>What You Can Explore</h3>
+  <div class="gold-line"></div>
+  <p><b style="color:var(--gold2)">Planetary Symbolism</b><br>Traditional associations of planets with different parts and functions of the body.</p>
+  <div class="gold-line"></div>
+  <p><b style="color:var(--gold2)">Signs & Body Correspondences</b><br>Traditional zodiac sign and body-part associations.</p>
+  <div class="gold-line"></div>
+  <p><b style="color:var(--gold2)">Ayurvedic Principles</b><br>Traditional concepts of Vata, Pitta and Kapha.</p>
+  <div class="gold-line"></div>
+  <p><b style="color:var(--gold2)">Astrological Houses</b><br>Traditional study of the 6th, 8th and 12th houses.</p>
+ </div>
+
+ <div class="notice">
+  This section is being developed. Personalized medical astrology interpretations are not available yet. Astrology cannot diagnose, predict or treat medical conditions and should never replace qualified medical care.
  </div>
 </section>
 
+<!-- EXPLORE -->
 <section class="page" id="explore">
- <div class="section-head"><div class="eyebrow">EXPLORE THE SYSTEM</div><h2>Astrology Library</h2><p>More dedicated experiences are being developed.</p></div>
- <div class="grid" id="exploreGrid"></div>
-</section>
-
-<section class="page" id="ai">
- <div class="hero">
-  <div class="orbit"><div class="sun-symbol">✦</div></div>
-  <div class="eyebrow">INTELLIGENT ASTROLOGY EXPERIENCE</div>
-  <h1>ASTRAVA <span class="gradient">AI</span></h1>
-  <p>Your future astrology companion for exploring chart placements, understanding traditional concepts and asking guided questions.</p>
-  <span class="status">COMING SOON</span>
+ <div class="eyebrow">DISCOVER MORE</div>
+ <h2 class="section-title">Explore ASTRAVA</h2>
+ <p class="section-sub">More experiences are being prepared for your cosmic journey.</p>
+ <div class="grid">
+  <div class="feature"><div class="symbol">☽</div><h3>Birth Chart</h3><p>Vedic planetary positions.</p><div class="soon">AVAILABLE</div></div>
+  <div class="feature"><div class="symbol">✧</div><h3>AI Astrologer</h3><p>Personalized conversations.</p><div class="soon">COMING SOON</div></div>
+  <div class="feature"><div class="symbol">☼</div><h3>Predictions</h3><p>Traditional astrological insights.</p><div class="soon">COMING SOON</div></div>
+  <div class="feature"><div class="symbol">♧</div><h3>Compatibility</h3><p>Explore relationship astrology.</p><div class="soon">COMING SOON</div></div>
  </div>
- <div class="panel"><h3 style="color:var(--gold)">A New Way to Explore Your Chart</h3><p style="font-size:12px;line-height:1.9;color:var(--muted);margin-top:12px">The AI assistant will be introduced after the chart engine and interpretation library are ready.</p></div>
 </section>
 
+<!-- PROFILE -->
 <section class="page" id="profile">
- <div class="section-head"><div class="eyebrow">YOUR PERSONAL SPACE</div><h2>My Profile</h2><p>Your personal ASTRAVA space.</p></div>
- <div class="panel">
-  <div class="icon">◉</div><h2>Welcome to ASTRAVA</h2>
-  <p style="font-size:12px;color:var(--muted);line-height:1.9;margin-top:12px">Saved charts, account settings and personal preferences will be available in a future update.</p>
-  <span class="status">COMING SOON</span>
+ <div class="eyebrow">YOUR SPACE</div>
+ <h2 class="section-title">Profile</h2>
+ <div class="card">
+  <h3>Welcome to ASTRAVA</h3>
+  <p>Your personal space for exploring Vedic astrology.</p>
+  <div class="gold-line"></div>
+  <p id="profileName">No birth chart generated yet.</p>
+  <div style="height:15px"></div>
+  <button class="secondary-btn" style="width:100%" onclick="showPage('kundali')">Create Your Birth Chart</button>
  </div>
+ <div class="notice">Profile accounts and cloud saving are not available yet. Your generated chart is kept only during the current browser session.</div>
 </section>
+
+<footer>ASTRAVA · THE LANGUAGE OF THE COSMOS</footer>
 </main>
 
-<footer>ASTRAVA &nbsp; ✦ &nbsp; EXPLORE YOUR COSMIC BLUEPRINT</footer>
-
-<div class="mobile">
- <button class="active" data-page="home"><span>⌂</span>Home</button>
- <button data-page="kundali"><span>☼</span>Kundali</button>
- <button data-page="medical"><span>☘</span>Medical</button>
- <button data-page="explore"><span>◈</span>Explore</button>
- <button data-page="profile"><span>◉</span>Profile</button>
-</div>
+<nav class="bottom-nav">
+ <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+ <button class="nav-btn" data-page="kundali" onclick="showPage('kundali')"><span>✧</span>Kundali</button>
+ <button class="nav-btn" data-page="medical" onclick="openMedical()"><span>☽</span>Medical</button>
+ <button class="nav-btn" data-page="explore" onclick="showPage('explore')"><span>✦</span>Explore</button>
+ <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>◉</span>Profile</button>
+</nav>
 
 <script>
-const pages=document.querySelectorAll('.page');
-const navButtons=document.querySelectorAll('[data-page]');
-const nav=document.getElementById('nav');
+const API_BASE = "https://astrava-api-g4uc.onrender.com";
 
-function go(id){
- pages.forEach(p=>p.classList.toggle('active',p.id===id));
- navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- nav.classList.remove('open');
+let selectedLocation = null;
+let currentChart = null;
+let searchTimer = null;
+
+const $ = id => document.getElementById(id);
+
+function showPage(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const target=$(page);
+ if(target) target.classList.add('active');
+
+ document.querySelectorAll('.nav-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
  window.scrollTo({top:0,behavior:'smooth'});
 }
-navButtons.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-function toggleMenu(){nav.classList.toggle('open')}
 
-const future=[
- ['☾','Planetary Transits','Explore planetary movements and their traditional meanings.'],
- ['✧','Dasha Analysis','Explore planetary periods and sub-periods.'],
- ['♡','Compatibility','Traditional chart compatibility exploration.'],
- ['☼','Career Astrology','Explore traditional career-related chart factors.'],
- ['◈','Panchang','A dedicated daily calendar experience.'],
- ['✦','Muhurat','Traditional electional astrology tools.'],
- ['⌘','Numerology','A future dedicated numerology experience.'],
- ['♧','Yoga Analysis','Explore classical planetary combinations.'],
- ['☷','Divisional Charts','Explore additional Vedic divisional charts.']
-];
-document.getElementById('exploreGrid').innerHTML=future.map(x=>`
- <div class="card"><div class="icon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><span class="status">COMING SOON</span></div>
-`).join('');
+function openMedical(){
+ if(currentChart){
+  $('medicalChartStatus').textContent =
+   'A Kundali has been generated in this session. Personalized medical astrology analysis is still being developed.';
+ }
+ showPage('medical');
+}
 
-document.getElementById('birthForm').addEventListener('submit',e=>{
- e.preventDefault();
- const name=document.getElementById('name').value.trim();
- const date=document.getElementById('date').value;
- const time=document.getElementById('time').value;
- const place=document.getElementById('place').value.trim();
- if(!date||!time||!place){alert('Please complete your birth details.');return}
- const d=new Date(date+'T00:00:00');
- const today=new Date();today.setHours(0,0,0,0);
- if(Number.isNaN(d.getTime())||d>today){alert('Please enter a valid date of birth.');return}
- document.getElementById('chartDetails').textContent=
- (name?'Name: '+name+' · ':'')+'Date: '+date+' · Time: '+time+' · Place: '+place;
- document.getElementById('chartResult').classList.add('show');
- document.getElementById('chartResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+// PLACE SEARCH
+$('birthPlace').addEventListener('input',function(){
+ clearTimeout(searchTimer);
+ selectedLocation=null;
+ $('selectedPlace').textContent='';
+ const query=this.value.trim();
+
+ if(query.length<2){
+  $('suggestions').style.display='none';
+  return;
+ }
+
+ searchTimer=setTimeout(()=>searchPlaces(query),450);
 });
+
+async function searchPlaces(query){
+ const box=$('suggestions');
+ box.style.display='block';
+ box.innerHTML='<div class="suggestion">Searching locations...</div>';
+
+ try{
+  const url='https://geocoding-api.open-meteo.com/v1/search?name='+
+   encodeURIComponent(query)+'&count=7&language=en&format=json';
+
+  const response=await fetch(url);
+  if(!response.ok) throw new Error('Location search unavailable');
+
+  const data=await response.json();
+  box.innerHTML='';
+
+  if(!data.results || !data.results.length){
+   box.innerHTML='<div class="suggestion">No locations found. Try another spelling.</div>';
+   return;
+  }
+
+  data.results.forEach(place=>{
+   const item=document.createElement('div');
+   item.className='suggestion';
+   item.textContent=[place.name,place.admin1,place.country].filter(Boolean).join(', ');
+   item.addEventListener('click',()=>{
+    selectedLocation={
+     name:item.textContent,
+     latitude:place.latitude,
+     longitude:place.longitude,
+     timezone:place.timezone || 'UTC'
+    };
+    $('birthPlace').value=item.textContent;
+    $('selectedPlace').textContent='Selected: '+item.textContent;
+    box.style.display='none';
+   });
+   box.appendChild(item);
+  });
+ }catch(error){
+  box.innerHTML='<div class="suggestion">Could not search locations. Check your internet connection.</div>';
+ }
+}
+
+document.addEventListener('click',function(event){
+ if(!event.target.closest('#birthPlace') && !event.target.closest('#suggestions')){
+  $('suggestions').style.display='none';
+ }
+});
+
+// LOCAL TIME TO UTC
+function localTimeToUTC(date,time,timezone){
+ const [year,month,day]=date.split('-').map(Number);
+ const [hour,minute]=time.split(':').map(Number);
+
+ const desired=Date.UTC(year,month-1,day,hour,minute,0);
+ let guess=desired;
+
+ for(let i=0;i<4;i++){
+  const parts=new Intl.DateTimeFormat('en-GB',{
+   timeZone:timezone,
+   year:'numeric',month:'2-digit',day:'2-digit',
+   hour:'2-digit',minute:'2-digit',second:'2-digit',
+   hourCycle:'h23'
+  }).formatToParts(new Date(guess));
+
+  const v={};
+  parts.forEach(p=>{if(p.type!=='literal')v[p.type]=Number(p.value)});
+
+  const represented=Date.UTC(
+   v.year,v.month-1,v.day,v.hour,v.minute,v.second
+  );
+  guess += desired-represented;
+ }
+ return new Date(guess).toISOString();
+}
+
+function esc(value){
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function titleCase(value){
+ return String(value || '').replace(/\b\w/g,c=>c.toUpperCase());
+}
+
+function degree(value){
+ const n=Number(value);
+ return Number.isFinite(n)?n.toFixed(2)+'°':'—';
+}
+
+function getPlanetaryPositions(data){
+ return data.planetary_positions || data.planets || {};
+}
+
+function getHouses(data){
+ return data.houses || [];
+}
+
+// GENERATE KUNDALI
+async function generateKundali(){
+ const name=$('fullName').value.trim();
+ const date=$('birthDate').value;
+ const time=$('birthTime').value;
+
+ const status=$('formStatus');
+ const button=$('generateBtn');
+
+ if(!date || !time || !selectedLocation){
+  status.className='status error';
+  status.textContent='Please enter your birth date and time, then select your birthplace from the location suggestions.';
+  return;
+ }
+
+ let utc;
+ try{
+  utc=localTimeToUTC(date,time,selectedLocation.timezone);
+ }catch(error){
+  status.className='status error';
+  status.textContent='Could not convert the selected local time. Please check your birth details.';
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='Calculating Your Kundali...';
+ status.className='status';
+ status.textContent='Connecting to the ASTRAVA calculation engine. The first request may take a little longer.';
+
+ $('chartResult').innerHTML='';
+
+ try{
+  const params=new URLSearchParams({
+   datetime_utc:utc,
+   latitude:String(selectedLocation.latitude),
+   longitude:String(selectedLocation.longitude)
+  });
+
+  const response=await fetch(API_BASE+'/api/kundali?'+params.toString());
+  const data=await response.json();
+
+  if(!response.ok || data.status==='error'){
+   throw new Error(data.detail || data.message || 'Kundali calculation failed.');
+  }
+
+  currentChart=data;
+  currentChart.personName=name;
+  currentChart.birthDate=date;
+  currentChart.birthTime=time;
+  currentChart.birthPlace=selectedLocation.name;
+
+  renderChart(data);
+
+  status.className='status success';
+  status.textContent='Your Kundali has been generated successfully.';
+
+  $('profileName').textContent=name?
+   'Name: '+name+' · Birthplace: '+selectedLocation.name:
+   'Birthplace: '+selectedLocation.name;
+
+  $('medicalChartStatus').textContent=
+   'Your Kundali is available in this session. Personalized medical astrology analysis is still being developed.';
+
+ }catch(error){
+  status.className='status error';
+  status.textContent='Unable to generate Kundali: '+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent='Generate Kundali';
+ }
+}
+
+// CHART DISPLAY
+function renderChart(data){
+ const asc=data.ascendant || data.lagna || {};
+ const ascSign=typeof asc==='string'?asc:(asc.sign || asc.rashi || 'Not available');
+ const ascDegree=typeof asc==='object'?(asc.degree ?? asc.longitude_degrees):null;
+ const positions=getPlanetaryPositions(data);
+ const houses=getHouses(data);
+
+ let planets=Object.entries(positions);
+
+ const planetRows=planets.map(([name,p])=>{
+  const sign=typeof p==='string'?p:(p.sign || p.rashi || '—');
+  const deg=typeof p==='object'?(p.degree ?? p.longitude_degrees):null;
+  const house=typeof p==='object'?(p.house ?? p.house_number):null;
+  return `<tr>
+   <td>${esc(name)}</td>
+   <td>${esc(titleCase(sign))}</td>
+   <td>${deg===null?'—':degree(deg)}</td>
+   <td>${house===null?'—':esc(house)}</td>
+  </tr>`;
+ }).join('');
+
+  let houseCards='';
+ for(let i=1;i<=12;i++){
+  const h=houses.find(x=>Number(x.house || x.number || x.house_number)===i);
+  let sign=h?(h.sign || h.rashi || ''):'';
+
+  if(!sign && ascSign!=='Not available'){
+   const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+   const start=signs.indexOf(titleCase(ascSign));
+   if(start>=0) sign=signs[(start+i-1)%12];
+  }
+
+  let occupants=[];
+  if(h && Array.isArray(h.planets)) occupants=h.planets;
+  if(!occupants.length){
+   occupants=planets.filter(([n,p])=>
+    typeof p==='object' && Number(p.house ?? p.house_number)===i
+   ).map(([n])=>n);
+  }
+
+  houseCards+=`<div class="house">
+   <b>House ${i}</b>
+   <span>${esc(titleCase(sign || ''))}</span>
+   <span>${esc(occupants.length?occupants.join(', '):'—')}</span>
+  </div>`;
+ }
+
+ $('chartResult').innerHTML=`
+  <div class="card">
+   <div class="result-head">
+    <div class="eyebrow">YOUR VEDIC BIRTH CHART</div>
+    <div class="sign">${esc(titleCase(ascSign))}</div>
+    <p>Ascendant / Lagna ${ascDegree===null?'':'· '+degree(ascDegree)}</p>
+   </div>
+   <div class="stat-grid">
+    <div class="stat"><span>Birth Date</span><strong>${esc(currentChart.birthDate)}</strong></div>
+    <div class="stat"><span>Birth Time</span><strong>${esc(currentChart.birthTime)}</strong></div>
+    <div class="stat"><span>Birthplace</span><strong>${esc(currentChart.birthPlace)}</strong></div>
+    <div class="stat"><span>Ayanamsa</span><strong>${esc(data.ayanamsa || 'Lahiri')}</strong></div>
+   </div>
+   <div class="gold-line"></div>
+   <h3>Planetary Positions</h3>
+   <p>Sidereal planetary placements and Whole Sign house positions.</p>
+   <div style="height:14px"></div>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>House</th></tr></thead>
+     <tbody>${planetRows || '<tr><td colspan="4">Planetary data unavailable.</td></tr>'}</tbody>
+    </table>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>12 Houses</h3>
+   <p>Your Whole Sign house chart.</p>
+   <div style="height:16px"></div>
+   <div class="house-grid">${houseCards}</div>
+  </div>
+
+  <div class="card">
+   <h3>Continue Your Journey</h3>
+   <p>Explore traditional medical and Ayurvedic astrology concepts using your generated chart.</p>
+   <div style="height:15px"></div>
+   <button class="primary-btn" onclick="openMedical()">Check Your Medical & Ayurvedic Astrology →</button>
+  </div>
+ `;
+}
 </script>
 </body>
 </html>
