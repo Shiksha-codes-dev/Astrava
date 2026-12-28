@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b19">
+<title>ASTRAVA — Discover Your Cosmic Imprint</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#090b19;
+ --panel:#11152a;
+ --panel2:#171b35;
+ --gold:#e8c77b;
+ --gold2:#f4dda4;
+ --purple:#8c72d9;
+ --text:#f5f1e8;
+ --muted:#999bb2;
+ --border:rgba(232,199,123,.17);
+ --danger:#ff8e9a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:radial-gradient(ellipse at 50% -15%,#272047 0%,#101329 38%,#090b19 75%);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+ padding-bottom:90px;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 6%;border-bottom:1px solid var(--border);
+ position:sticky;top:0;background:rgba(9,11,25,.92);
+ backdrop-filter:blur(15px);z-index:10;
+}
+.logo{
+ font-family:'Playfair Display',serif;font-size:27px;
+ letter-spacing:4px;color:var(--gold);
+}
+.logo small{
+ display:block;font:9px 'DM Sans',sans-serif;
+ letter-spacing:4px;color:var(--muted);text-align:center;
+ margin-top:2px;
+}
+.header-icon{
+ border:1px solid var(--border);background:var(--panel);
+ color:var(--gold);border-radius:50%;width:40px;height:40px;
+}
+main{width:min(900px,92%);margin:0 auto;padding:28px 0}
+.page{display:none;animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{text-align:center;padding:35px 10px 28px}
+.eyebrow{
+ color:var(--gold);font-size:10px;letter-spacing:3px;
+ text-transform:uppercase;margin-bottom:15px;
+}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+.hero h1{font-size:clamp(34px,7vw,55px);line-height:1.15}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:var(--muted);max-width:520px;margin:16px auto 0;
+ line-height:1.8;font-size:14px;
+}
+.section-title{font-size:25px;margin-bottom:8px}
+.section-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:22px}
+.card{
+ background:linear-gradient(145deg,rgba(26,29,57,.96),rgba(15,18,37,.96));
+ border:1px solid var(--border);border-radius:19px;
+ padding:22px;margin-bottom:17px;
+ box-shadow:0 12px 35px rgba(0,0,0,.13);
+}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.gold-line{
+ height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ margin:17px 0;
+}
+.primary-btn{
+ width:100%;border:0;border-radius:12px;padding:15px;
+ color:#171323;font-weight:700;
+ background:linear-gradient(110deg,#d7b66e,#f5dfa7);
+ box-shadow:0 5px 20px rgba(232,199,123,.12);
+}
+.primary-btn:disabled{opacity:.55;cursor:wait}
+.secondary-btn{
+ background:var(--panel2);border:1px solid var(--border);
+ color:var(--gold);padding:12px 15px;border-radius:10px;
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.feature{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:19px;min-height:130px;
+}
+.feature .symbol{font-size:25px;margin-bottom:12px}
+.feature h3{font-size:17px;margin-bottom:7px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.6}
+.feature .soon{font-size:9px;letter-spacing:1px;color:var(--gold);margin-top:12px}
+label{display:block;font-size:12px;color:var(--gold2);margin:15px 0 7px}
+input{
+ width:100%;background:#0b0e20;color:var(--text);
+ border:1px solid #343650;border-radius:10px;
+ padding:13px;outline:none;
+}
+input:focus{border-color:var(--gold)}
+.suggestions{
+ display:none;background:#0b0e20;border:1px solid var(--border);
+ border-radius:10px;margin-top:6px;overflow:hidden;
+}
+.suggestion{
+ padding:12px;border-bottom:1px solid #292d45;
+ font-size:13px;cursor:pointer;
+}
+.suggestion:last-child{border:0}
+.suggestion:hover{background:#202440}
+.hint{font-size:11px;color:var(--muted);margin-top:7px}
+.status{font-size:12px;margin-top:12px;line-height:1.6}
+.error{color:var(--danger)}
+.success{color:#a8d9b5}
+.result-head{text-align:center;padding:15px 0}
+.result-head .sign{font-size:34px;color:var(--gold);font-family:'Playfair Display',serif}
+.result-head p{color:var(--muted);font-size:12px;margin-top:7px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.stat{
+ background:#0b0e20;border:1px solid var(--border);
+ padding:15px;border-radius:12px;
+}
+.stat span{display:block;font-size:10px;color:var(--muted);margin-bottom:7px}
+.stat strong{font-size:15px;color:var(--gold2)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:420px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #292d45}
+th{color:var(--gold);font-weight:600}
+td{color:#e8e5f0}
+.house-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.house{
+ border:1px solid var(--border);border-radius:10px;
+ background:#0b0e20;padding:12px 7px;text-align:center;
+ min-height:90px;
+}
+.house b{font-size:12px;color:var(--gold)}
+.house span{display:block;color:var(--muted);font-size:10px;margin-top:7px;line-height:1.5}
+.notice{
+ background:rgba(140,114,217,.09);border:1px solid rgba(140,114,217,.25);
+ border-radius:12px;padding:14px;color:#c9c1e9;font-size:12px;line-height:1.7;
+}
+.empty{text-align:center;padding:35px 10px;color:var(--muted);font-size:13px}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:rgba(10,12,27,.97);backdrop-filter:blur(15px);
+ border-top:1px solid var(--border);display:flex;
+ justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+ z-index:20;
+}
+.nav-btn{
+ color:var(--muted);background:none;border:0;
+ font-size:10px;display:flex;flex-direction:column;
+ align-items:center;gap:5px;min-width:55px;
+}
+.nav-btn span{font-size:19px}
+.nav-btn.active{color:var(--gold)}
+footer{text-align:center;color:#777990;font-size:10px;padding:25px 10px}
+@media(max-width:520px){
+ header{padding:15px 5%}
+ main{width:91%;padding-top:17px}
+ .card{padding:17px}
+ .grid{gap:10px}
+ .feature{padding:14px;min-height:125px}
+ .house-grid{gap:6px}
+ .house{padding:10px 4px}
+}
+
+.chart-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chart-toolbar button{flex:1;min-width:90px}
+.chart-svg{display:block;width:100%;max-width:430px;margin:12px auto;background:#0b0e20;border:1px solid var(--border);border-radius:12px}
+.chart-svg line,.chart-svg polygon,.chart-svg rect{stroke:#d8bd7e;stroke-width:1.35;fill:none}
+.chart-svg text{fill:#f4dda4;font-family:'DM Sans',sans-serif;font-size:10px;text-anchor:middle}
+.chart-svg .planet-label{fill:#fff;font-size:9px}
+.chart-svg .house-no{fill:#a9a1bf;font-size:8px}
+.chart-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chart-tabs button{flex:1;min-width:100px}
+.data-note{color:var(--muted);font-size:11px;line-height:1.6;margin-top:10px}
+.badge-r{display:inline-block;color:#ffb2a9;border:1px solid #9b5d61;border-radius:5px;padding:1px 5px;font-size:9px;margin-left:4px}
+@media(max-width:520px){.chart-svg{max-width:100%}}
+
+
+.east-chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:430px;margin:12px auto;background:#0b0e20;border:1px solid var(--gold);padding:6px;border-radius:10px}
+.east-chart .house{min-height:105px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.east-chart .east-center{justify-content:center;background:#11152a;border:0}
+.east-chart .east-center span{font-family:'Playfair Display',serif;color:var(--gold);font-size:14px}
+.chart-toolbar button.selected,.chart-tabs button.selected{background:#e8c77b;color:#171323;border-color:#e8c77b}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ASTRAVA<small>THE LANGUAGE OF THE COSMOS</small></div>
+ <button class="header-icon" onclick="showPage('profile')" aria-label="Profile">✧</button>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="eyebrow">ANCIENT WISDOM · PERSONAL DISCOVERY</div>
+  <h1>Discover Your <span>Cosmic</span> Imprint</h1>
+  <p>Explore your Vedic birth chart and discover the traditional astrological patterns associated with your birth.</p>
+ </div>
+
+ <div class="card">
+  <div class="eyebrow">YOUR JOURNEY BEGINS HERE</div>
+  <h3>Cosmic Imprint</h3>
+  <p>Generate your Vedic birth chart using your birth date, time and birthplace.</p>
+  <div class="gold-line"></div>
+  <button class="primary-btn" onclick="showPage('kundali')">Generate Your Kundali →</button>
+ </div>
+
+ <div class="card">
+  <div class="eyebrow">A DIFFERENT PERSPECTIVE</div>
+  <h3>Medical & Ayurvedic Astrology</h3>
+  <p>Explore traditional astrological concepts related to the body, planetary symbolism and Ayurvedic principles.</p>
+  <div style="height:15px"></div>
+  <button class="secondary-btn" style="width:100%" onclick="openMedical()">Explore Medical Astrology →</button>
+ </div>
+
+ <div class="eyebrow" style="margin:28px 0 13px">EXPLORE ASTRAVA</div>
+ <div class="grid">
+  <div class="feature"><div class="symbol">☽</div><h3>Birth Chart</h3><p>Your planetary placements and houses.</p></div>
+  <div class="feature"><div class="symbol">✧</div><h3>AI Astrologer</h3><p>Personal astrology assistant.</p><div class="soon">COMING SOON</div></div>
+  <div class="feature"><div class="symbol">☼</div><h3>Planetary Insights</h3><p>Explore planetary symbolism.</p><div class="soon">COMING SOON</div></div>
+  <div class="feature"><div class="symbol">♧</div><h3>Daily Guidance</h3><p>Personal daily insights.</p><div class="soon">COMING SOON</div></div>
+ </div>
+</section>
+
+<!-- KUNDALI -->
+<section class="page" id="kundali">
+ <div class="eyebrow">YOUR PERSONAL BIRTH CHART</div>
+ <h2 class="section-title">Cosmic Imprint</h2>
+ <p class="section-sub">Enter your exact birth details to calculate your Vedic birth chart.</p>
+
+ <div class="card">
+  <h3>Birth Details</h3>
+  <label for="fullName">Full Name</label>
+  <input id="fullName" type="text" placeholder="Enter your name">
+
+  <label for="birthDate">Date of Birth</label>
+  <input id="birthDate" type="date">
+
+  <label for="birthTime">Time of Birth</label>
+  <input id="birthTime" type="time">
+
+  <label for="birthPlace">Village / Town / City</label>
+  <input id="birthPlace" type="text" placeholder="Search village, town or city" autocomplete="off">
+  <div id="suggestions" class="suggestions"></div>
+  <p class="hint">Select the correct result. District, state and country will be shown when available.</p>
+  <div id="selectedPlace" class="hint"></div>
+
+  <div style="height:20px"></div>
+  <button class="primary-btn" id="generateBtn" onclick="generateKundali()">Generate Kundali</button>
+  <div id="formStatus" class="status"></div>
+ </div>
+
+ <div id="chartResult"></div>
+</section>
+
+<!-- MEDICAL -->
+<section class="page" id="medical">
+ <div class="eyebrow">TRADITIONAL ASTROLOGICAL STUDY</div>
+ <h2 class="section-title">Medical & Ayurvedic Astrology</h2>
+ <p class="section-sub">Explore traditional associations between Vedic astrology, body symbolism and Ayurvedic concepts.</p>
+
+ <div class="card">
+  <h3>Your Cosmic Imprint</h3>
+  <p id="medicalChartStatus">Generate your Kundali first to connect this section with your birth chart.</p>
+  <div style="height:15px"></div>
+  <button class="secondary-btn" style="width:100%" onclick="showPage('kundali')">Go to Kundali Generator</button>
+ </div>
+
+ <div class="card">
+  <h3>Personal Chart Study</h3>
+  <div class="gold-line"></div>
+  <p><b style="color:var(--gold2)">Planetary principles</b><br>Traditional planetary symbolism connected with your chart.</p>
+  <div class="gold-line"></div>
+  <p><b style="color:var(--gold2)">Rashi and body symbolism</b><br>Relevant sign and body-symbolism concepts.</p>
+  <div class="gold-line"></div>
+  <p><b style="color:var(--gold2)">Ayurvedic framework</b><br>Vata, Pitta and Kapha as traditional study concepts.</p>
+  <div class="gold-line"></div>
+  <p><b style="color:var(--gold2)">House-based study</b><br>Traditional discussion of relevant houses and their astrological context.</p>
+ </div>
+ <div class="card" id="medicalDetails">
+  <h3>Your Chart Factors</h3>
+  <p id="medicalDetailsText">Generate a Kundali to see the exact placements used in this traditional study.</p>
+  <div id="medicalPlacementOutput"></div>
+ </div>
+ <div class="card">
+  <h3>Ayurvedic Framework</h3>
+  <p>Vata, Pitta and Kapha are presented here as traditional Ayurvedic concepts. This chart view does not determine your physical constitution or diagnose a dosha imbalance.</p>
+  <p class="data-note">No health condition, future illness, treatment or personal remedy is inferred from planetary placements.</p>
+ </div>
+ <div class="notice">
+  Traditional astrological study only. Astrology cannot diagnose, predict or treat medical conditions and is not a substitute for qualified medical care.
+ </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="page" id="explore">
+ <div class="eyebrow">DISCOVER MORE</div>
+ <h2 class="section-title">Explore ASTRAVA</h2>
+ <p class="section-sub">More experiences are being prepared for your cosmic journey.</p>
+ <div class="grid">
+  <div class="feature"><div class="symbol">☽</div><h3>Birth Chart</h3><p>Vedic planetary positions.</p><div class="soon">AVAILABLE</div></div>
+  <div class="feature"><div class="symbol">✧</div><h3>AI Astrologer</h3><p>Personalized conversations.</p><div class="soon">COMING SOON</div></div>
+  <div class="feature"><div class="symbol">☼</div><h3>Predictions</h3><p>Traditional astrological insights.</p><div class="soon">COMING SOON</div></div>
+  <div class="feature"><div class="symbol">♧</div><h3>Compatibility</h3><p>Explore relationship astrology.</p><div class="soon">COMING SOON</div></div>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <div class="eyebrow">YOUR SPACE</div>
+ <h2 class="section-title">Profile</h2>
+ <div class="card">
+  <h3>Welcome to ASTRAVA</h3>
+  <p>Your personal space for exploring Vedic astrology.</p>
+  <div class="gold-line"></div>
+  <p id="profileName">No birth chart generated yet.</p>
+  <div style="height:15px"></div>
+  <button class="secondary-btn" style="width:100%" onclick="showPage('kundali')">Create Your Birth Chart</button>
+ </div>
+ <div class="notice">Profile accounts and cloud saving are not available yet. Your generated chart is kept only during the current browser session.</div>
+</section>
+
+<footer>ASTRAVA · THE LANGUAGE OF THE COSMOS</footer>
+</main>
+
+<nav class="bottom-nav">
+ <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+ <button class="nav-btn" data-page="kundali" onclick="showPage('kundali')"><span>✧</span>Kundali</button>
+ <button class="nav-btn" data-page="medical" onclick="openMedical()"><span>☽</span>Medical</button>
+ <button class="nav-btn" data-page="explore" onclick="showPage('explore')"><span>✦</span>Explore</button>
+ <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>◉</span>Profile</button>
+</nav>
+
+<script>
+const API_BASE = "https://astrava-api-g4uc.onrender.com";
+
+let selectedLocation = null;
+let currentChart = null;
+let searchTimer = null;
+let chartStyle = "north";
+let chartMode = "lagna";
+let degreeView = "rashi";
+
+const $ = id => document.getElementById(id);
+
+function showPage(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const target=$(page);
+ if(target) target.classList.add('active');
+
+ document.querySelectorAll('.nav-btn').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openMedical(){
+ if(currentChart){
+  $('medicalChartStatus').textContent='Your current session Kundali is connected. The placements below are shown for traditional study only.';
+  renderMedicalStudy();
+ }else{
+  $('medicalChartStatus').textContent='Generate your Kundali first to connect this section with your birth chart.';
+  $('medicalPlacementOutput').innerHTML='';
+ }
+ showPage('medical');
+}
+
+// PLACE SEARCH
+$('birthPlace').addEventListener('input',function(){
+ clearTimeout(searchTimer);
+ selectedLocation=null;
+ $('selectedPlace').textContent='';
+ const query=this.value.trim();
+
+ if(query.length<2){
+  $('suggestions').style.display='none';
+  return;
+ }
+
+ searchTimer=setTimeout(()=>searchPlaces(query),450);
+});
+
+async function searchPlaces(query){
+ const box=$('suggestions');
+ box.style.display='block';
+ box.innerHTML='<div class="suggestion">Searching locations...</div>';
+
+ try{
+  const url='https://geocoding-api.open-meteo.com/v1/search?name='+
+   encodeURIComponent(query)+'&count=7&language=en&format=json';
+
+  const response=await fetch(url);
+  if(!response.ok) throw new Error('Location search unavailable');
+
+  const data=await response.json();
+  box.innerHTML='';
+
+  if(!data.results || !data.results.length){
+   box.innerHTML='<div class="suggestion">No locations found. Try another spelling.</div>';
+   return;
+  }
+
+  data.results.forEach(place=>{
+   const item=document.createElement('div');
+   item.className='suggestion';
+   item.textContent=[place.name,place.admin2,place.admin1,place.country].filter(Boolean).join(', ');
+   item.addEventListener('click',()=>{
+    selectedLocation={
+     name:item.textContent,
+     district:place.admin2 || '', state:place.admin1 || '', country:place.country || '',
+     latitude:place.latitude,
+     longitude:place.longitude,
+     timezone:place.timezone || 'UTC'
+    };
+    $('birthPlace').value=item.textContent;
+    $('selectedPlace').textContent='Selected: '+item.textContent;
+    box.style.display='none';
+   });
+   box.appendChild(item);
+  });
+ }catch(error){
+  box.innerHTML='<div class="suggestion">Could not search locations. Check your internet connection.</div>';
+ }
+}
+
+document.addEventListener('click',function(event){
+ if(!event.target.closest('#birthPlace') && !event.target.closest('#suggestions')){
+  $('suggestions').style.display='none';
+ }
+});
+
+// LOCAL TIME TO UTC
+function localTimeToUTC(date,time,timezone){
+ const [year,month,day]=date.split('-').map(Number);
+ const [hour,minute]=time.split(':').map(Number);
+
+ const desired=Date.UTC(year,month-1,day,hour,minute,0);
+ let guess=desired;
+
+ for(let i=0;i<4;i++){
+  const parts=new Intl.DateTimeFormat('en-GB',{
+   timeZone:timezone,
+   year:'numeric',month:'2-digit',day:'2-digit',
+   hour:'2-digit',minute:'2-digit',second:'2-digit',
+   hourCycle:'h23'
+  }).formatToParts(new Date(guess));
+
+  const v={};
+  parts.forEach(p=>{if(p.type!=='literal')v[p.type]=Number(p.value)});
+
+  const represented=Date.UTC(
+   v.year,v.month-1,v.day,v.hour,v.minute,v.second
+  );
+  guess += desired-represented;
+ }
+ return new Date(guess).toISOString();
+}
+
+function esc(value){
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function titleCase(value){
+ return String(value || '').replace(/\b\w/g,c=>c.toUpperCase());
+}
+
+function degree(value){
+ const n=Number(value);
+ return Number.isFinite(n)?n.toFixed(2)+'°':'—';
+}
+
+function getPlanetaryPositions(data){
+ return data.planetary_positions || data.planets || {};
+}
+
+function getHouses(data){
+ return chartMode === "chandra" && data.chandra_lagna ? data.chandra_lagna.houses : (data.houses || []);
+}
+
+// GENERATE KUNDALI
+async function generateKundali(){
+ const name=$('fullName').value.trim();
+ const date=$('birthDate').value;
+ const time=$('birthTime').value;
+
+ const status=$('formStatus');
+ const button=$('generateBtn');
+
+ if(!date || !time || !selectedLocation){
+  status.className='status error';
+  status.textContent='Please enter your birth date and time, then select your birthplace from the location suggestions.';
+  return;
+ }
+
+ let utc;
+ try{
+  utc=localTimeToUTC(date,time,selectedLocation.timezone);
+ }catch(error){
+  status.className='status error';
+  status.textContent='Could not convert the selected local time. Please check your birth details.';
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='Calculating Your Kundali...';
+ status.className='status';
+ status.textContent='Connecting to the ASTRAVA calculation engine. The first request may take a little longer.';
+
+ $('chartResult').innerHTML='';
+
+ try{
+  const params=new URLSearchParams({
+   datetime_utc:utc,
+   latitude:String(selectedLocation.latitude),
+   longitude:String(selectedLocation.longitude)
+  });
+
+  const response=await fetch(API_BASE+'/api/kundali?'+params.toString());
+  const data=await response.json();
+
+  if(!response.ok || data.status==='error'){
+   throw new Error(data.detail || data.message || 'Kundali calculation failed.');
+  }
+
+  currentChart=data;
+  currentChart.personName=name;
+  currentChart.birthDate=date;
+  currentChart.birthTime=time;
+  currentChart.birthPlace=selectedLocation.name;
+
+  renderChart(data);
+
+  status.className='status success';
+  status.textContent='Your Kundali has been generated successfully.';
+
+  $('profileName').textContent=name?
+   'Name: '+name+' · Birthplace: '+selectedLocation.name:
+   'Birthplace: '+selectedLocation.name;
+
+  $('medicalChartStatus').textContent=
+   'Your Kundali is available in this session. Your chart is connected. Relevant personal interpretations will appear when the verified knowledge set is complete.';
+
+ }catch(error){
+  status.className='status error';
+  status.textContent='Unable to generate Kundali: '+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent='Generate Kundali';
+ }
+}
+
+// CHART DISPLAY + CHART STYLE RENDERING
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+function planetShort(n){return ({Sun:'Su',Moon:'Mo',Mars:'Ma',Mercury:'Me',Jupiter:'Ju',Venus:'Ve',Saturn:'Sa',Rahu:'Ra',Ketu:'Ke'})[n]||n.slice(0,2)}
+function getPlanetHouseRows(data,houseNo){
+ const positions=getPlanetaryPositions(data);
+ const moonSign=positions.Moon?.sign_index ?? 0;
+ return Object.entries(positions).filter(([n,p])=>{
+  const calculatedHouse=chartMode==='chandra'?((Number(p.sign_index)-moonSign+12)%12)+1:Number(p.house);
+  return calculatedHouse===houseNo;
+ }).map(([n,p])=>`${planetShort(n)} ${p.degree_formatted||Number(p.degree_in_sign??0).toFixed(2)+'°'}${p.retrograde?' R':''}`);
+}
+function renderNorthChart(data){
+ const houses=getHouses(data), asc=data.ascendant||{};
+ const ascSign=typeof asc==='string'?asc:asc.sign;
+ const coords={1:[150,42],2:[75,42],3:[42,105],4:[42,190],5:[75,258],6:[150,258],7:[225,258],8:[258,190],9:[258,105],10:[225,42],11:[150,125],12:[75,125]};
+ let labels='';
+ for(let h=1;h<=12;h++){
+  const item=houses.find(x=>Number(x.house)===h)||{}; const [x,y]=coords[h];
+  const ps=getPlanetHouseRows(data,h).join(' · ');
+  labels+=`<text class="house-no" x="${x}" y="${y-13}">${h}${h===1?(chartMode==='chandra'?' (Moon)':' (Lagna)'):''}</text><text x="${x}" y="${y}">${esc((item.sign||'').slice(0,3))}</text><text class="planet-label" x="${x}" y="${y+13}">${esc(ps||'—')}</text>`;
+ }
+ return `<svg class="chart-svg" viewBox="0 0 300 300" role="img" aria-label="North Indian kundali chart"><rect x="8" y="8" width="284" height="284"/><polygon points="150,8 292,150 150,292 8,150"/><line x1="8" y1="8" x2="292" y2="292"/><line x1="292" y1="8" x2="8" y2="292"/><line x1="150" y1="8" x2="150" y2="292"/><line x1="8" y1="150" x2="292" y2="150"/>${labels}</svg>`;
+}
+function renderSouthChart(data){
+ const houses=getHouses(data); let cells='';
+ // South Indian layout: fixed sign positions, houses rotate with the ascendant.
+ const order=[11,0,1,2,10,null,null,3,9,null,null,4,8,7,6,5];
+ for(const signIndex of order){
+  if(signIndex===null){cells+='<div class="house center-house"><b>ASTRAVA</b><span>Rashi Chart</span></div>';continue;}
+  const h=houses.find(x=>Number(x.sign_index)===signIndex)||{};
+  const ps=h.planets||[]; const pos=getPlanetaryPositions(data);
+  const labels=ps.map(n=>planetShort(n)+(pos[n]?.retrograde?' R':'' )).join(' · ');
+  cells+=`<div class="house"><b>${SIGNS[signIndex].slice(0,3)}</b><span>House ${h.house??'—'}</span><span>${esc(labels||'—')}</span></div>`;
+ }
+ return `<div class="house-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">${cells}</div>`;
+}
+function renderEastChart(data){
+ const houses=getHouses(data);
+ const slots=[1,2,3,4,12,0,0,5,11,0,0,6,10,9,8,7];
+ let cells='';
+ slots.forEach((h,i)=>{
+  if(h===0){cells+='<div class="house east-center"></div>';return;}
+  const item=houses.find(x=>Number(x.house)===h)||{};
+  const planets=getPlanetHouseRows(data,h).join(' · ');
+  cells+=`<div class="house east-cell"><b>House ${h}</b><span>${esc(item.sign||'—')}</span><span>${esc(planets||'—')}</span></div>`;
+ });
+ return `<div class="east-chart">${cells}</div>`;
+}
+function renderSelectedChart(){
+ if(!currentChart)return;
+ const box=$('kundaliVisual'); if(!box)return;
+ box.innerHTML=chartStyle==='north'?renderNorthChart(currentChart):chartStyle==='south'?renderSouthChart(currentChart):renderEastChart(currentChart);
+}
+function renderDegreeTable(view){
+ degreeView=view;
+ const positions=getPlanetaryPositions(currentChart);
+ let rows='';
+ if(view==='rashi'){
+  rows=Object.entries(positions).map(([name,p])=>`<tr><td>${esc(name)}${p.retrograde?'<span class="badge-r">R</span>':''}</td><td>${esc(p.sign||'—')}</td><td>${esc(p.degree_formatted||degree(p.degree_in_sign))}</td><td>${esc(p.nakshatra||'—')} · ${esc(p.nakshatra_pada??'—')}</td><td>${esc(p.house??'—')}</td><td>${esc(p.motion||'Direct')}</td></tr>`).join('');
+ }else{
+  rows=getHouses(currentChart).map(h=>`<tr><td>${h.house}</td><td>${esc(h.sign||'—')}</td><td>${(h.planets||[]).map(n=>{const p=positions[n]||{};return `${esc(n)} ${esc(p.degree_formatted||'')}${p.retrograde?' (R)':''}`}).join('<br>')||'—'}</td></tr>`).join('');
+ }
+ $('degreeTable').innerHTML=view==='rashi'?`<table><thead><tr><th>Planet</th><th>Rashi</th><th>Exact degree</th><th>Nakshatra / Pada</th><th>House</th><th>Motion</th></tr></thead><tbody>${rows}</tbody></table>`:`<table><thead><tr><th>House</th><th>Rashi</th><th>Planets with degree</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function renderChart(data){
+ const asc=data.ascendant||{}; const ascSign=typeof asc==='string'?asc:(asc.sign||'Not available');
+ const positions=getPlanetaryPositions(data);
+ const retroCount=Object.values(positions).filter(p=>p.retrograde).length;
+ $('chartResult').innerHTML=`
+ <div class="card"><div class="result-head"><div class="eyebrow">YOUR VEDIC BIRTH CHART</div><div class="sign">${esc(titleCase(ascSign))}</div><p>Ascendant / Lagna · ${esc(asc.degree_formatted||'')} · Whole Sign houses</p></div>
+ <div class="stat-grid"><div class="stat"><span>Birth Date</span><strong>${esc(currentChart.birthDate)}</strong></div><div class="stat"><span>Birth Time</span><strong>${esc(currentChart.birthTime)}</strong></div><div class="stat"><span>Birthplace</span><strong>${esc(currentChart.birthPlace)}</strong></div><div class="stat"><span>Retrograde planets</span><strong>${retroCount}</strong></div></div>
+ <div class="gold-line"></div><h3>Kundali Chart</h3><p>Switch between traditional chart layouts.</p>
+ <div class="chart-toolbar"><button class="secondary-btn" onclick="setChartStyle('north')">North Indian</button><button class="secondary-btn" onclick="setChartStyle('south')">South Indian</button><button class="secondary-btn" onclick="setChartStyle('east')">East Indian</button></div><div class="chart-toolbar"><button class="secondary-btn" onclick="setChartMode('lagna')">Lagna Chart</button><button class="secondary-btn" onclick="setChartMode('chandra')">Chandra Chart</button></div><div id="kundaliVisual"></div>
+ <p class="data-note">R = Retrograde. Planetary motion is calculated from Swiss Ephemeris. Rahu and Ketu are shown as lunar nodes.</p></div>
+ <div class="card"><h3>Planetary Degrees</h3><p>Separate Rashi-wise and House-wise views. Degrees are shown within each sign.</p><div class="chart-tabs"><button class="secondary-btn" onclick="renderDegreeTable('rashi')">Rashi-wise</button><button class="secondary-btn" onclick="renderDegreeTable('house')">House-wise</button></div><div class="table-wrap" id="degreeTable"></div></div>
+ <div class="card"><h3>Continue Your Journey</h3><p>Open the traditional Medical & Ayurvedic study section using this same Kundali.</p><div style="height:15px"></div><button class="primary-btn" onclick="openMedical()">Check Your Medical & Ayurvedic Astrology →</button></div>`;
+ chartStyle='north'; chartMode='lagna'; renderSelectedChart(); renderDegreeTable('rashi');
+}
+function setChartStyle(style){chartStyle=style;renderSelectedChart();}
+function setChartMode(mode){chartMode=mode;renderSelectedChart();}
+function renderMedicalStudy(){
+ if(!currentChart)return;
+ const positions=getPlanetaryPositions(currentChart), houses=getHouses(currentChart);
+ const asc=currentChart.ascendant||{};
+ const signRulers={Aries:'Mars',Taurus:'Venus',Gemini:'Mercury',Cancer:'Moon',Leo:'Sun',Virgo:'Mercury',Libra:'Venus',Scorpio:'Mars',Sagittarius:'Jupiter',Capricorn:'Saturn',Aquarius:'Saturn',Pisces:'Jupiter'};
+ const ascSign=asc.sign||'';
+ const lagnaLord=signRulers[ascSign]||'—';
+ const houseLord=(n)=>{const h=houses.find(x=>Number(x.house)===n);return h?signRulers[h.sign]||'—':'—';};
+ const focus=[1,6,8,12].map(n=>houses.find(h=>Number(h.house)===n)).filter(Boolean);
+ const factorNames=[['Lagna',ascSign,asc.degree_formatted||'—'],['Lagna lord',lagnaLord,positions[lagnaLord]?.sign||'Not available'],['Sun',positions.Sun?.sign||'—',positions.Sun?.degree_formatted||'—'],['Moon',positions.Moon?.sign||'—',positions.Moon?.degree_formatted||'—']];
+ const factorRows=factorNames.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');
+ const houseRows=focus.map(h=>{const lord=houseLord(Number(h.house));const occupants=(h.planets||[]).map(n=>`${n} ${positions[n]?.degree_formatted||''}${positions[n]?.retrograde?' (R)':''}`).join(', ')||'No planets placed';return `<tr><td>${h.house}</td><td>${esc(h.sign||'—')}</td><td>${esc(lord)}</td><td>${esc(occupants)}</td></tr>`;}).join('');
+ const allPlanetRows=Object.entries(positions).map(([name,p])=>`<tr><td>${esc(name)}</td><td>${esc(p.sign||'—')}</td><td>${esc(p.degree_formatted||'—')}</td><td>${esc(String(p.house??'—'))}</td><td>${esc(p.nakshatra||'—')} · ${esc(String(p.nakshatra_pada??'—'))}</td><td>${p.retrograde?'R':'Direct'}</td></tr>`).join('');
+ $('medicalPlacementOutput').innerHTML=`
+ <div class="stat-grid"><div class="stat"><span>Lagna</span><strong>${esc(ascSign||'—')}</strong></div><div class="stat"><span>Moon sign</span><strong>${esc(positions.Moon?.sign||'—')}</strong></div><div class="stat"><span>Lagna lord</span><strong>${esc(lagnaLord)}</strong></div><div class="stat"><span>House system</span><strong>Whole Sign</strong></div></div>
+ <h3 style="margin:20px 0 10px">Primary Chart Anchors</h3><div class="table-wrap"><table><thead><tr><th>Factor</th><th>Placement</th><th>Degree / detail</th></tr></thead><tbody>${factorRows}</tbody></table></div>
+ <h3 style="margin:20px 0 10px">Selected House Placements</h3><p class="data-note">These are chart positions traditionally examined in this area of study. They are not health predictions.</p><div class="table-wrap"><table><thead><tr><th>House</th><th>Sign</th><th>House lord</th><th>Occupants</th></tr></thead><tbody>${houseRows}</tbody></table></div>
+ <h3 style="margin:20px 0 10px">Complete Planetary Reference</h3><div class="table-wrap"><table><thead><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>House</th><th>Nakshatra / Pada</th><th>Motion</th></tr></thead><tbody>${allPlanetRows}</tbody></table></div>
+ <p class="data-note">The module reports calculated placements only. It does not label a person as ill, assign a dosha imbalance, or recommend treatment or remedies.</p>`;
+}
+</script>
+</body>
+</html>
